@@ -1,19 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="logo.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/gemini.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Train your GRIT, OPCT</title>
+    <title>Google Gemini Chat</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="app">
-      <div id="chat_container"></div>
+      <header class="app-header">
+        <div class="brand">
+          <img src="assets/gemini.svg" alt="Google Gemini" class="brand-logo" />
+          <span class="brand-title">Google Gemini</span>
+          <span id="model_source_badge" class="source-badge" title="모델 목록 소스">로딩 중</span>
+        </div>
+        <div class="header-controls">
+          <select id="mode_select" aria-label="실행 모드">
+            <option value="standard" selected>표준 스트리밍</option>
+            <option value="verified">검증 모드 (Producer→Reviewer)</option>
+          </select>
+          <select id="preset_select" aria-label="역할 프리셋">
+            <option value="general" selected>일반 어시스턴트</option>
+            <option value="coding">코딩 전문가</option>
+            <option value="concise">핵심 요약</option>
+          </select>
+          <select id="model_select" aria-label="Gemini 모델 선택">
+            <option value="gemini-4-hydrogen" selected>Gemini 4 Hydrogen (빠른 코딩·일상)</option>
+            <option value="gemini-4-neon">Gemini 4 Neon (균형·고성능)</option>
+            <option value="gemini-4-argon">Gemini 4 Argon (프론티어 추론)</option>
+            <option value="gemini-4-carbon">Gemini 4 Carbon (최상위 프론티어)</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (고성능·가성비)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite (초경량·저지연)</option>
+          </select>
+          <button type="button" id="evolve_btn" class="header-btn">진화 규칙 (<span id="evolve_count">0</span>)</button>
+          <button type="button" id="export_btn" class="header-btn">내보내기</button>
+          <button type="button" id="clear_btn" class="header-btn">새 대화</button>
+        </div>
+      </header>
 
-      <form>
-        <textarea name="prompt" rows="1" cols="1" placeholder="Ask codex..."></textarea>
-        <button type="submit"><img src="assets/send.svg" alt="send" />
+      <section id="evolve_panel" class="evolve-panel" hidden>
+        <div class="evolve-inner">
+          <div class="evolve-header">
+            <strong>피드백 진화 규칙 (Harness Evolve)</strong>
+            <span class="evolve-desc">등록한 규칙은 모든 대화의 시스템 프롬프트에 자동 반영됩니다.</span>
+          </div>
+          <div class="evolve-input-row">
+            <input type="text" id="evolve_input" placeholder="예: 코드는 항상 TypeScript로 작성하고 핵심 주석을 달아줘" />
+            <button type="button" id="evolve_add_btn" class="header-btn">규칙 추가</button>
+          </div>
+          <ul id="evolve_list" class="evolve-list"></ul>
+        </div>
+      </section>
+
+      <div id="chat_container">
+        <div class="welcome-banner" id="welcome_banner">
+          <img src="assets/gemini.svg" alt="Gemini" class="welcome-icon" />
+          <h1>안녕하세요, Google Gemini입니다</h1>
+          <p>최신 Gemini 4 / 3.8 모델 · 검증 모드(Producer→Reviewer) · 진화 규칙을 지원합니다.</p>
+        </div>
+      </div>
+
+      <form id="chat_form">
+        <textarea
+          name="prompt"
+          id="prompt_input"
+          rows="1"
+          placeholder="Google Gemini에게 무엇이든 물어보세요... (Enter 전송 / Shift+Enter 줄바꿈)"
+        ></textarea>
+        <button type="button" id="stop_btn" class="stop-btn" hidden>중지</button>
+        <button type="submit" id="send_btn" aria-label="전송">
+          <img src="assets/send.svg" alt="send" />
+        </button>
       </form>
     </div>
 

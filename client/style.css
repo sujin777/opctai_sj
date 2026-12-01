@@ -1,83 +1,238 @@
-@import url("https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@100;300;400;500;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap");
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Alegreya Sans", sans-serif;
+  font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
-  background: #343541;
+  background: #131314;
+  color: #e3e3e3;
 }
 
 #app {
   width: 100vw;
   height: 100vh;
-  background: #343541;
-
+  background: #131314;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
 }
 
+.app-header {
+  width: 100%;
+  padding: 12px 24px;
+  background: #1e1f20;
+  border-bottom: 1px solid #2c2d30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 26px;
+  height: 26px;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.source-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #282a2c;
+  color: #9aa0a6;
+  border: 1px solid #3c4043;
+}
+
+.source-badge.live {
+  color: #81c995;
+  border-color: #3c6e47;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-controls select,
+.header-btn {
+  background: #282a2c;
+  color: #e3e3e3;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.header-btn:hover {
+  background: #37393b;
+}
+
+.evolve-panel {
+  width: 100%;
+  background: #1a1b1e;
+  border-bottom: 1px solid #2c2d30;
+  padding: 12px 24px;
+}
+
+.evolve-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evolve-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.evolve-desc {
+  color: #9aa0a6;
+  font-size: 12px;
+}
+
+.evolve-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.evolve-input-row input {
+  flex: 1;
+  background: #282a2c;
+  color: #e3e3e3;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+.evolve-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evolve-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #282a2c;
+  border: 1px solid #3c4043;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.evolve-list button {
+  background: transparent;
+  border: none;
+  color: #f28b82;
+  cursor: pointer;
+  font-size: 12px;
+}
+
 #chat_container {
   flex: 1;
   width: 100%;
-  height: 100%;
-  overflow-y: scroll;
-
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-
-  padding-bottom: 20px;
+  gap: 8px;
+  padding: 20px 0;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #3c4043 transparent;
 }
 
-/* hides scrollbar */
-#chat_container::-webkit-scrollbar {
-  display: none;
+.welcome-banner {
+  margin: auto;
+  text-align: center;
+  padding: 32px 20px;
+  max-width: 560px;
+}
+
+.welcome-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+}
+
+.welcome-banner h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-banner p {
+  font-size: 15px;
+  color: #9aa0a6;
 }
 
 .wrapper {
   width: 100%;
-  padding: 15px;
+  padding: 16px 20px;
 }
 
 .ai {
-  background: #40414F;
+  background: #1e1f20;
 }
 
 .chat {
   width: 100%;
-  max-width: 1280px;
+  max-width: 900px;
   margin: 0 auto;
-
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 10px;
+  gap: 14px;
 }
 
 .profile {
   width: 36px;
   height: 36px;
-  border-radius: 5px;
-
-  background: #5436DA;
-
+  min-width: 36px;
+  border-radius: 50%;
+  background: #4285f4;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .ai .profile {
-  background: #10a37f;
+  background: #282a2c;
+  border: 1px solid #3c4043;
 }
 
 .profile img {
@@ -86,65 +241,152 @@ body {
   object-fit: contain;
 }
 
-.message {
+.message-col {
   flex: 1;
-
-  color: #dcdcdc;
-  font-size: 20px;
-
-  max-width: 100%;
-  overflow-x: scroll;
-
-  /*
-   * white space refers to any spaces, tabs, or newline characters that are used to format the CSS code
-   * specifies how white space within an element should be handled. It is similar to the "pre" value, which tells the browser to treat all white space as significant and to preserve it exactly as it appears in the source code.
-   * The pre-wrap value allows the browser to wrap long lines of text onto multiple lines if necessary.
-   * The default value for the white-space property in CSS is "normal". This tells the browser to collapse multiple white space characters into a single space, and to wrap text onto multiple lines as needed to fit within its container.
-  */
-  white-space: pre-wrap; 
-
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  min-width: 0;
 }
 
-/* hides scrollbar */
-.message::-webkit-scrollbar {
-  display: none;
+.stage-status {
+  font-size: 12px;
+  color: #8ab4f8;
+  margin-bottom: 6px;
+}
+
+.message {
+  color: #e3e3e3;
+  font-size: 16px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message.error {
+  color: #f28b82;
+}
+
+.message code.inline-code {
+  background: #282a2c;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  color: #a8c7fa;
+}
+
+.code-block {
+  margin: 10px 0;
+  border: 1px solid #3c4043;
+  border-radius: 10px;
+  background: #131314;
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: #282a2c;
+  font-size: 12px;
+  color: #9aa0a6;
+}
+
+.copy-code-btn {
+  background: transparent;
+  color: #8ab4f8;
+  border: 1px solid #3c4043;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.copy-code-btn:hover {
+  background: #37393b;
+}
+
+.code-block pre {
+  padding: 12px;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e3e3e3;
+}
+
+.meta-info {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9aa0a6;
 }
 
 form {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 10px;
-  background: #40414F;
-
+  width: calc(100% - 32px);
+  max-width: 900px;
+  margin: 12px auto 18px;
+  padding: 10px 14px;
+  background: #1e1f20;
+  border: 1px solid #3c4043;
+  border-radius: 24px;
   display: flex;
   flex-direction: row;
+  align-items: flex-end;
   gap: 10px;
+}
+
+form:focus-within {
+  border-color: #8ab4f8;
 }
 
 textarea {
   width: 100%;
-
-  color: #fff;
-  font-size: 18px;
-
-  padding: 10px;
+  max-height: 160px;
+  resize: none;
+  color: #e3e3e3;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 6px 8px;
   background: transparent;
-  border-radius: 5px;
   border: none;
   outline: none;
 }
 
-button {
+textarea::placeholder {
+  color: #9aa0a6;
+}
+
+.stop-btn {
+  border: 1px solid #f28b82;
+  background: transparent;
+  color: #f28b82;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#send_btn {
   outline: 0;
   border: 0;
   cursor: pointer;
-  background: transparent;
+  background: #4285f4;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
 }
 
-form img {
-  width: 30px;
-  height: 30px;
+#send_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#send_btn img {
+  width: 18px;
+  height: 18px;
 }
